@@ -1,8 +1,10 @@
 import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
 
 export default function CartDrawer() {
   const { items, isOpen, setIsOpen, updateQuantity, removeItem, totalItems, totalPrice, clearCart } = useCart();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -106,7 +108,15 @@ export default function CartDrawer() {
               <p className="mt-1 text-xs text-ink-500">
                 Shipping &amp; taxes calculated at checkout.
               </p>
-              <button className="btn-primary mt-4 w-full">Proceed to Checkout</button>
+              <button 
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate('/checkout');
+                }}
+                className="btn-primary mt-4 w-full"
+              >
+                Proceed to Checkout
+              </button>
               <button
                 onClick={clearCart}
                 className="btn-ghost mt-2 w-full text-ink-500 hover:text-red-600"

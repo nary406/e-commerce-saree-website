@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, Menu, X } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { supabase } from '@/lib/supabase';
 
 export default function Header() {
   const { totalItems, setIsOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -19,6 +21,18 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   return (
     <header
@@ -69,6 +83,9 @@ export default function Header() {
           <button className="btn-ghost hidden sm:inline-flex" aria-label="Search">
             <Search size={18} />
           </button>
+          <Link to={user ? "/account" : "/auth"} className="btn-ghost text-ink-700" aria-label="Account">
+            <User size={18} />
+          </Link>
           <button
             onClick={() => setIsOpen(true)}
             className="relative btn-ghost"
@@ -92,6 +109,9 @@ export default function Header() {
             <Link to="/shop" className="py-3 text-sm font-medium text-ink-700">Shop All</Link>
             <a href="/#categories" className="py-3 text-sm font-medium text-ink-700">Categories</a>
             <a href="/#featured" className="py-3 text-sm font-medium text-ink-700">Featured</a>
+            <Link to={user ? "/account" : "/auth"} className="py-3 text-sm font-medium text-ink-700">
+              {user ? "My Account" : "Login / Register"}
+            </Link>
             <Link to="/admin" className="py-3 text-sm font-medium text-ink-700">Admin</Link>
           </nav>
         </div>

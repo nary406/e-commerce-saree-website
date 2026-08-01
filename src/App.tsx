@@ -6,6 +6,10 @@ import CartDrawer from '@/components/CartDrawer';
 import HomePage from '@/pages/HomePage';
 import ShopPage from '@/pages/ShopPage';
 import ProductDetailPage from '@/pages/ProductDetailPage';
+import AuthPage from '@/pages/AuthPage';
+import AccountPage from '@/pages/AccountPage';
+import CheckoutPage from '@/pages/CheckoutPage';
+import OrderSuccessPage from '@/pages/OrderSuccessPage';
 import AdminLayout from '@/components/admin/AdminLayout';
 import DashboardPage from '@/pages/admin/DashboardPage';
 import AdminProductsPage from '@/pages/admin/AdminProductsPage';
@@ -40,6 +44,22 @@ function App() {
           <Route
             path="/product/:id"
             element={<StoreLayout><ProductDetailPage /></StoreLayout>}
+          />
+          <Route
+            path="/auth"
+            element={<StoreLayout><AuthPage /></StoreLayout>}
+          />
+          <Route
+            path="/account"
+            element={<StoreLayout><AccountPage /></StoreLayout>}
+          />
+          <Route
+            path="/checkout"
+            element={<StoreLayout><CheckoutPage /></StoreLayout>}
+          />
+          <Route
+            path="/order-success/:orderNumber"
+            element={<StoreLayout><OrderSuccessPage /></StoreLayout>}
           />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<DashboardPage />} />
