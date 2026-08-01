@@ -1,0 +1,57 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { CartProvider } from '@/context/CartContext';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import CartDrawer from '@/components/CartDrawer';
+import HomePage from '@/pages/HomePage';
+import ShopPage from '@/pages/ShopPage';
+import ProductDetailPage from '@/pages/ProductDetailPage';
+import AdminLayout from '@/components/admin/AdminLayout';
+import DashboardPage from '@/pages/admin/DashboardPage';
+import AdminProductsPage from '@/pages/admin/AdminProductsPage';
+import OrdersPage from '@/pages/admin/OrdersPage';
+import CustomersPage from '@/pages/admin/CustomersPage';
+import AnalyticsPage from '@/pages/admin/AnalyticsPage';
+
+function StoreLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <Header />
+      {children}
+      <Footer />
+      <CartDrawer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <CartProvider>
+        <Routes>
+          <Route
+            path="/"
+            element={<StoreLayout><HomePage /></StoreLayout>}
+          />
+          <Route
+            path="/shop"
+            element={<StoreLayout><ShopPage /></StoreLayout>}
+          />
+          <Route
+            path="/product/:id"
+            element={<StoreLayout><ProductDetailPage /></StoreLayout>}
+          />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="products" element={<AdminProductsPage />} />
+            <Route path="orders" element={<OrdersPage />} />
+            <Route path="customers" element={<CustomersPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+          </Route>
+        </Routes>
+      </CartProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
