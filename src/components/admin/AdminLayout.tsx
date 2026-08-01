@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -10,6 +10,9 @@ import {
   Menu,
   X,
   ArrowLeft,
+  Lock,
+  LogOut,
+  ShieldAlert,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -22,6 +25,91 @@ const NAV_ITEMS = [
 
 export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isAuth, setIsAuth] = useState<boolean>(() => {
+    return sessionStorage.getItem('admin_authenticated') === 'true';
+  });
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+
+  const handleAdminLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError(null);
+
+    // Standard admin check (username: admin, password: admin or admin123)
+    if ((username.trim().toLowerCase() === 'admin' || username.trim().toLowerCase() === 'nary406') && 
+        (password === 'admin' || password === 'admin123')) {
+      sessionStorage.setItem('admin_authenticated', 'true');
+      setIsAuth(true);
+    } else {
+      setLoginError('Invalid admin credentials. Please try again.');
+    }
+  };
+
+  const handleAdminLogout = () => {
+    sessionStorage.removeItem('admin_authenticated');
+    setIsAuth(false);
+  };
+
+  if (!isAuth) {
+    return (
+      <div className="min-h-screen bg-ink-950 flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-ink-100">
+          <div className="text-center mb-6">
+            <div className="inline-flex p-3 rounded-2xl bg-brand-50 text-brand-700 mb-3 border border-brand-100">
+              <ShieldAlert size={28} />
+            </div>
+            <h1 className="font-serif text-2xl font-bold text-ink-900">Admin Portal Sign In</h1>
+            <p className="text-xs text-ink-500 mt-1">Please log in to manage products, orders, and analytics</p>
+          </div>
+
+          {loginError && (
+            <div className="p-3 mb-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center font-medium">
+              {loginError}
+            </div>
+          )}
+
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <label className="text-xs font-semibold text-ink-700 block mb-1">Admin Username</label>
+              <input
+                type="text"
+                required
+                placeholder="admin"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full border border-ink-200 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-600"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-ink-700 block mb-1">Password</label>
+              <input
+                type="password"
+                required
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border border-ink-200 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-600"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-3 rounded-xl transition-all shadow-[0_4px_15px_rgba(110,20,40,0.15)] mt-2"
+            >
+              Sign In to Admin Portal
+            </button>
+          </form>
+
+          <div className="mt-6 border-t border-ink-100 pt-4 text-center">
+            <Link to="/" className="text-xs font-medium text-ink-500 hover:text-brand-700 inline-flex items-center gap-1">
+              <ArrowLeft size={14} /> Back to Storefront
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-ink-50">
@@ -69,21 +157,21 @@ export default function AdminLayout() {
             ))}
           </nav>
 
-          <div className="border-t border-ink-800 p-3">
+          <div className="border-t border-ink-800 p-3 space-y-1">
             <Link
               to="/"
-              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-white"
+              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-white"
             >
               <Store size={18} />
               View Store
             </Link>
-            <Link
-              to="/"
-              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-400 transition-colors hover:bg-ink-800 hover:text-white"
+            <button
+              onClick={handleAdminLogout}
+              className="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-ink-800 hover:text-red-300"
             >
-              <ArrowLeft size={18} />
-              Back to Site
-            </Link>
+              <LogOut size={18} />
+              Sign Out Admin
+            </button>
           </div>
         </div>
       </aside>

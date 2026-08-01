@@ -74,9 +74,6 @@ export default function Header() {
           <a href="/#featured" className="text-sm font-medium text-ink-700 transition-colors hover:text-brand-700">
             Featured
           </a>
-          <Link to="/admin" className="text-sm font-medium text-ink-700 transition-colors hover:text-brand-700">
-            Admin
-          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -112,7 +109,6 @@ export default function Header() {
             <Link to={user ? "/account" : "/auth"} className="py-3 text-sm font-medium text-ink-700">
               {user ? "My Account" : "Login / Register"}
             </Link>
-            <Link to="/admin" className="py-3 text-sm font-medium text-ink-700">Admin</Link>
           </nav>
         </div>
       )}

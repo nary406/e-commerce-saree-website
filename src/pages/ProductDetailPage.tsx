@@ -93,11 +93,11 @@ export default function ProductDetailPage() {
 
         <div className="mt-6 grid gap-10 lg:grid-cols-2">
           {/* Image */}
-          <div className="relative overflow-hidden rounded-2xl bg-ink-100">
+          <div className="relative overflow-hidden rounded-2xl bg-ink-100 max-w-md w-full mx-auto self-start shadow-sm">
             <img
               src={product.image_url}
               alt={product.name}
-              className="aspect-[3/4] w-full object-cover"
+              className="aspect-[3/4] w-full max-h-[460px] object-cover object-top rounded-2xl"
             />
             {discount > 0 && (
               <span className="badge absolute left-4 top-4 bg-brand-700 text-white">

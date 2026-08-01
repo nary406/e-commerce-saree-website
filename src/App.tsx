@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { CartProvider } from '@/context/CartContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -17,6 +18,16 @@ import OrdersPage from '@/pages/admin/OrdersPage';
 import CustomersPage from '@/pages/admin/CustomersPage';
 import AnalyticsPage from '@/pages/admin/AnalyticsPage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -31,6 +42,7 @@ function StoreLayout({ children }: { children: React.ReactNode }) {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <CartProvider>
         <Routes>
           <Route

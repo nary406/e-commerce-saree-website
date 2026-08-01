@@ -43,31 +43,31 @@ export default function ProductCard({ product }: Props) {
         </div>
       </Link>
 
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-brand-600">
+          <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-brand-600">
             {product.category}
           </span>
-          <div className="flex items-center gap-1 text-xs text-ink-500">
-            <Star size={13} className="fill-brand-500 text-brand-500" />
+          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-ink-500">
+            <Star size={12} className="fill-brand-500 text-brand-500 sm:w-[13px] sm:h-[13px]" />
             <span>{product.rating.toFixed(1)}</span>
           </div>
         </div>
 
         <Link to={`/product/${product.id}`}>
-          <h3 className="mt-1.5 line-clamp-1 text-lg font-medium text-ink-900 transition-colors group-hover:text-brand-700">
+          <h3 className="mt-1 line-clamp-1 text-sm sm:text-base md:text-lg font-medium text-ink-900 transition-colors group-hover:text-brand-700">
             {product.name}
           </h3>
         </Link>
-        <p className="mt-0.5 line-clamp-1 text-xs text-ink-500">{product.color} &middot; {product.fabric}</p>
+        <p className="mt-0.5 line-clamp-1 text-[11px] sm:text-xs text-ink-500">{product.color} &middot; {product.fabric}</p>
 
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
-            <span className="text-lg font-semibold text-ink-900">
+        <div className="mt-2.5 sm:mt-3 flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1 flex-wrap min-w-0">
+            <span className="text-sm sm:text-base md:text-lg font-semibold text-ink-900">
               &#8377;{product.price.toLocaleString('en-IN')}
             </span>
             {product.compare_at_price && (
-              <span className="text-sm text-ink-400 line-through">
+              <span className="text-[11px] sm:text-sm text-ink-400 line-through">
                 &#8377;{product.compare_at_price.toLocaleString('en-IN')}
               </span>
             )}
@@ -75,10 +75,10 @@ export default function ProductCard({ product }: Props) {
           <button
             onClick={() => addItem(product)}
             disabled={product.stock === 0 || !product.is_active}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white transition-all hover:bg-brand-800 active:scale-90 disabled:cursor-not-allowed disabled:bg-ink-300"
+            className="inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white transition-all hover:bg-brand-800 active:scale-90 disabled:cursor-not-allowed disabled:bg-ink-300"
             aria-label={`Add ${product.name} to cart`}
           >
-            <ShoppingBag size={18} />
+            <ShoppingBag className="w-4 h-4 sm:w-4 sm:h-4" />
           </button>
         </div>
       </div>
