@@ -32,7 +32,7 @@ export default function DashboardPage() {
   useEffect(() => {
     (async () => {
       const [{ data: orderData }, { data: prodData }, { data: custData }] = await Promise.all([
-        supabase.from('orders').select('*, customer(*)').order('created_at', { ascending: false }).limit(6),
+        supabase.from('orders').select('*, customer:customers(*)').order('created_at', { ascending: false }).limit(6),
         supabase.from('products').select('*'),
         supabase.from('customers').select('*'),
       ]);

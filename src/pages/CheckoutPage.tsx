@@ -220,6 +220,24 @@ export default function CheckoutPage() {
           .eq('id', item.product.id);
       }
 
+      // Update customer aggregate metrics in DB
+      const { data: allCustOrders } = await supabase
+        .from('orders')
+        .select('total_amount')
+        .eq('customer_id', customerId);
+
+      if (allCustOrders) {
+        const totalOrdCount = allCustOrders.length;
+        const totalSpentSum = allCustOrders.reduce((sum, o) => sum + Number(o.total_amount), 0);
+        await supabase
+          .from('customers')
+          .update({
+            total_orders: totalOrdCount,
+            total_spent: totalSpentSum
+          })
+          .eq('id', customerId);
+      }
+
       // 5. Trigger dispatch communications mock logger
       console.log(`%c[Twilio SMS Sent to ${phone}] Your order ${orderNumber} has been placed successfully!`, 'color: #3b82f6; font-weight: bold;');
       console.log(`%c[SendGrid Email Sent to ${email}] Order confirmation & invoice receipt for ${orderNumber} generated.`, 'color: #10b981; font-weight: bold;');

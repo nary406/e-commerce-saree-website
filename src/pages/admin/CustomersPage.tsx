@@ -30,11 +30,16 @@ export default function CustomersPage() {
 
   const loadCustomers = async () => {
     setLoading(true);
-    const { data, error } = await supabase.from('customers').select('*').order('created_at', { ascending: false });
+    const { data, error } = await supabase.from('customers').select('*, orders(*)').order('created_at', { ascending: false });
     if (error) {
       console.error(error);
     } else {
-      setCustomers(data as Customer[]);
+      const processed = (data || []).map((c: any) => ({
+        ...c,
+        total_orders: c.orders?.length || Number(c.total_orders || 0),
+        total_spent: c.orders ? c.orders.reduce((sum: number, o: any) => sum + Number(o.total_amount), 0) : Number(c.total_spent || 0)
+      }));
+      setCustomers(processed as Customer[]);
     }
     setLoading(false);
   };
@@ -203,11 +208,13 @@ export default function CustomersPage() {
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-ink-100 bg-ink-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">Total Orders</p>
-                  <p className="mt-1 text-2xl font-bold text-ink-900">{selected.total_orders}</p>
+                  <p className="mt-1 text-2xl font-bold text-ink-900">{customerOrders.length}</p>
                 </div>
                 <div className="rounded-xl border border-ink-100 bg-ink-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">Total Spent</p>
-                  <p className="mt-1 text-2xl font-bold text-ink-900">₹{Number(selected.total_spent).toLocaleString('en-IN')}</p>
+                  <p className="mt-1 text-2xl font-bold text-ink-900">
+                    ₹{customerOrders.reduce((sum, o) => sum + Number(o.total_amount), 0).toLocaleString('en-IN')}
+                  </p>
                 </div>
               </div>
 

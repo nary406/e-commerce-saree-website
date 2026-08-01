@@ -30,10 +30,10 @@ export default function OrdersPage() {
     setLoading(true);
     const { data, error } = await supabase
       .from('orders')
-      .select('*, customer(*)')
+      .select('*, customer:customers(*)')
       .order('created_at', { ascending: false });
     if (error) {
-      console.error(error);
+      console.error('Error loading orders:', error);
     } else {
       setOrders(data as Order[]);
     }
@@ -45,11 +45,12 @@ export default function OrdersPage() {
   }, []);
 
   const loadOrderDetail = async (orderId: string) => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('orders')
-      .select('*, customer(*), order_items(*)')
+      .select('*, customer:customers(*), order_items(*)')
       .eq('id', orderId)
       .maybeSingle();
+    if (error) console.error('Error loading order detail:', error);
     if (data) setSelected(data as Order);
   };
 
